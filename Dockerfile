@@ -10,12 +10,14 @@ ENV CI=true \
     PNPM_HOME=/pnpm \
     PATH=/pnpm:$PATH
 
-RUN corepack enable && corepack prepare pnpm@10 --activate
+RUN apk add --no-cache git && \
+    corepack enable && corepack prepare pnpm@10 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm-docs,target=/pnpm/store \
     pnpm install --frozen-lockfile
 
+COPY .git ./.git
 COPY .vitepress ./.vitepress
 COPY docs ./docs
 RUN pnpm run docs:build
