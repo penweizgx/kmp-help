@@ -1,0 +1,22 @@
+{
+  "name": "kmp-user-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KMP 在线用户帮助文档（支持多语言与按语言切换的自动化截图）",
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview --port 4173",
+    "screenshots:capture": "tsx scripts/capture-screenshots.ts",
+    "screenshots:check": "tsx scripts/check-screenshots.ts",
+    "verify": "pnpm run screenshots:check && pnpm run docs:build"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.25"
+  }
+}

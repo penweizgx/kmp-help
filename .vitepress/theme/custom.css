@@ -1,0 +1,63 @@
+.locale-image-figure {
+  margin: 16px 0 24px;
+}
+
+.locale-image-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 6%);
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.locale-image-frame:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 10%);
+}
+
+.locale-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.locale-image-caption {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+.locale-image-fallback-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.locale-image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 78%);
+  cursor: zoom-out;
+}
+
+.locale-image-lightbox img {
+  max-width: 95vw;
+  max-height: 92vh;
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 45%);
+}
